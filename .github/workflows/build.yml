@@ -13,7 +13,8 @@ jobs:
           f=$(ls | grep -iE '^icon\.(png|jpg|jpeg|webp)$' | head -n 1 || true)
           if [ -n "$f" ]; then
             mkdir -p src/app/src/main/res/drawable-nodpi
-            convert "$f" -auto-orient -resize '512x512^' -gravity center -extent 512x512 src/app/src/main/res/drawable-nodpi/app_icon.png
+            ext=$(echo "${f##*.}" | tr 'A-Z' 'a-z' | sed 's/jpeg/jpg/')
+            cp "$f" "src/app/src/main/res/drawable-nodpi/app_icon.$ext"
             sed -i 's#@android:drawable/stat_sys_upload#@drawable/app_icon#' src/app/src/main/AndroidManifest.xml
             echo "Using $f as app icon"
           else
